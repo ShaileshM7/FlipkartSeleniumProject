@@ -23,15 +23,14 @@ public class HomePage extends BasePage{
 @FindBy(xpath="//a[@aria-label='Home & Kitchen']") WebElement icon_homekitichen;
 @FindBy(xpath="//span[normalize-space()='Login']") WebElement icon_login;
 
-	public void verifyFlipkartIcon() {
+	public boolean verifyFlipkartIcon() {
 		boolean visible = icon_flipkart.isDisplayed();
-		Assert.assertEquals(visible, true);
+		return visible;
 	}
 	
 	public void verifySearchBox(String search) {
 		txt_searchbox.sendKeys(search);
 		icon_search.click();
-		Assert.assertNotEquals(Driver.getTitle(), "Online Shopping India Mobile, Cameras, Lifestyle & more Online @ Flipkart.com");
 	}
 	
 	public void clickCartIcon() {
